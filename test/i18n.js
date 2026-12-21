@@ -1,9 +1,10 @@
-// Controlla che ogni testo abbia la traduzione inglese: node test/i18n.js
+// Controlla che ogni testo abbia la traduzione: node test/i18n.js (inglese), node test/i18n.js ko (coreano)
 import fs from 'fs';
-globalThis.localStorage = { getItem: k => (k === 'ascesa-lang' ? 'en' : null) };
+const L = process.argv[2] || 'en';
+globalThis.localStorage = { getItem: k => (k === 'ascesa-lang' ? L : null) };
 const { missing } = await import('../js/i18n.js');
 await import('../js/events.js'); // carica anche data.js ed engine.js e traduce i dati
-const EN = (await import('../js/en.js')).default;
+const EN = (await import(`../js/${L}.js`)).default;
 // chiavi statiche: t`...` e t('...') nei sorgenti
 for (const f of ['engine', 'events', 'ui', 'data'].map(n => `js/${n}.js`)) {
   const src = fs.readFileSync(f, 'utf8');

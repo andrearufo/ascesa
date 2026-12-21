@@ -7,9 +7,11 @@ A free civilization clicker/idle game that runs in your browser, on desktop and 
 
 ### [▶ Play now](https://andrearufo.github.io/ascesa/)
 
+In English, Italian and Korean (한국어로도 플레이할 수 있습니다): it follows your browser's language, switch with 🌐.
+
 ![Ascesa: a prehistoric camp and a hyper-tech city](assets/og.png)
 
-![Vanilla JS](https://img.shields.io/badge/vanilla-JS-f7df1e) ![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen) ![No build step](https://img.shields.io/badge/build-none-blue) ![English · Italiano](https://img.shields.io/badge/lang-EN%20%C2%B7%20IT-orange) [![MIT License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
+![Vanilla JS](https://img.shields.io/badge/vanilla-JS-f7df1e) ![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen) ![No build step](https://img.shields.io/badge/build-none-blue) ![English · Italiano · 한국어](https://img.shields.io/badge/lang-EN%20%C2%B7%20IT%20%C2%B7%20KO-orange) [![MIT License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
 </div>
 
@@ -49,9 +51,9 @@ js/engine.js   DOM-free engine: economy, population, stability, saving
 js/events.js   events, raids, crises, endings
 js/scene.js    animated canvas scene
 js/ui.js       interface
-js/i18n.js     t`text` translates the Italian source text through js/en.js
+js/i18n.js     t`text` translates the Italian source text through js/en.js or js/ko.js
 test/sim.js    data checks + a greedy bot that plays whole games to test the balance
-test/i18n.js   makes sure every text has an English translation
+test/i18n.js   makes sure every text has an English translation (node test/i18n.js ko: Korean)
 ```
 
 The engine never touches the DOM, so a bot can play thousands of simulated hours in node to check the balance:
@@ -79,7 +81,7 @@ If you enjoyed it, a ⭐ helps other people find the game.
 
 [MIT](LICENSE): play it, fork it, mod it. Fonts: [Cinzel](https://github.com/NDISCOVER/Cinzel) and [Inter](https://github.com/rsms/inter), under the SIL Open Font License (`assets/fonts`).
 
-Made by [Andrea Rufo](https://rufo.dev) · [GitHub](https://github.com/andrearufo)
+Made by [Andrea Rufo](https://rufo.dev) · [GitHub](https://github.com/andrearufo). Korean translation by [sigco3111](https://github.com/sigco3111).
 
 ---
 

@@ -321,4 +321,4 @@ export const CHALLENGES = {
 [ERAS, RES, JOBS, BUILDINGS, TECHS, DIFFICULTY, VICTORIES, PERKS, TRAITS, CHALLENGES].forEach(localize);
 for (const k in ACHIEVEMENTS) if (!/^era\d$/.test(k)) localize(ACHIEVEMENTS[k]); // quelli d'era sono già tradotti
 for (const k in GROUPS) GROUPS[k] = t(GROUPS[k]);
-if (lang === 'en') for (const [k, c] of Object.entries({ food: 'F', wood: 'W', stone: 'S', gold: 'G' })) RES[k].key = c; // tasti per risorsa
+if (lang !== 'it') for (const [k, c] of Object.entries({ food: 'F', wood: 'W', stone: 'S', gold: 'G' })) RES[k].key = c; // tasti per risorsa
