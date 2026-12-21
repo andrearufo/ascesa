@@ -1,0 +1,6 @@
+#!/bin/sh
+# Se cambiano JS o CSS, aggiorna ?v= in index.html: i browser scaricano i file nuovi tutti insieme.
+# Attivo con: git config core.hooksPath .githooks
+git diff --cached --quiet -- js style.css && exit 0
+perl -pi -e 's/\?v=\d+/"?v=".`date +%Y%m%d%H%M | tr -d "\n"`/ge' index.html
+git add index.html

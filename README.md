@@ -64,6 +64,12 @@ On Normal the bot wins in about 5–9 hours of game time.
 
 To run it locally, serve the folder with any static server, for example `python3 -m http.server`, and open it in a browser.
 
+The page makes no requests to other sites: fonts are served from `assets/fonts`. Every commit that touches JS or CSS bumps the `?v=` version in `index.html`, so browsers never mix old and new files after a deploy. Enable the hook once after cloning:
+
+```bash
+git config core.hooksPath .githooks
+```
+
 ## Feedback
 
 Found a bug, a broken strategy or a balance issue? [Open an issue](https://github.com/andrearufo/ascesa/issues), ideally with your save code from 📤 Export.
@@ -71,7 +77,7 @@ If you enjoyed it, a ⭐ helps other people find the game.
 
 ## License
 
-[MIT](LICENSE): play it, fork it, mod it.
+[MIT](LICENSE): play it, fork it, mod it. Fonts: [Cinzel](https://github.com/NDISCOVER/Cinzel) and [Inter](https://github.com/rsms/inter), under the SIL Open Font License (`assets/fonts`).
 
 Made by [Andrea Rufo](https://rufo.dev) · [GitHub](https://github.com/andrearufo)
 

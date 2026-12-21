@@ -18,9 +18,18 @@
   <meta name="twitter:description" content="Lead a tribe from the Stone Age to a Dyson sphere. Free civilization clicker in your browser.">
   <meta name="twitter:image" content="https://andrearufo.github.io/ascesa/assets/og.png">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=202612212142">
+  <!-- ?v= cambia a ogni commit (.githooks/pre-commit): dopo un aggiornamento il browser non mescola file vecchi e nuovi -->
+  <script type="importmap">{ "imports": {
+    "./js/ui.js": "./js/ui.js?v=202612212142",
+    "./js/data.js": "./js/data.js?v=202612212142",
+    "./js/engine.js": "./js/engine.js?v=202612212142",
+    "./js/events.js": "./js/events.js?v=202612212142",
+    "./js/scene.js": "./js/scene.js?v=202612212142",
+    "./js/i18n.js": "./js/i18n.js?v=202612212142",
+    "./js/en.js": "./js/en.js?v=202612212142"
+  } }</script>
 </head>
 <body>
   <header>
@@ -67,6 +76,6 @@
   </footer>
 
   <div id="modal" hidden><div class="box" id="modal-box"></div></div>
-  <script type="module" src="js/ui.js"></script>
+  <script type="module">import './js/ui.js'; // passa dall'importmap, quindi con ?v=</script>
 </body>
 </html>
