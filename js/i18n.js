@@ -2,8 +2,11 @@
 // t`Ciao ${x}` cerca la chiave "Ciao {0}"; le traduzioni possono riordinare i {n}.
 const ls = (() => { try { return globalThis.localStorage; } catch { return null; } })();
 export const LANG_KEY = 'ascesa-lang';
-export const lang = ls?.getItem(LANG_KEY) || (globalThis.navigator?.language?.match(/^(it|ko)/)?.[1] ?? 'en');
-const TR = lang === 'it' ? null : (await import(lang === 'ko' ? './ko.js' : './en.js')).default; // scarica solo il dizionario che serve
+// lingue disponibili: per aggiungerne una basta un dizionario js/<codice>.js e una riga qui (più la voce nell'importmap)
+export const LANGS = { it: ['🇮🇹', 'Italiano'], en: ['🇬🇧', 'English'], ko: ['🇰🇷', '한국어'] };
+const saved = ls?.getItem(LANG_KEY), nav = globalThis.navigator?.language ?? '';
+export const lang = LANGS[saved] ? saved : Object.keys(LANGS).find(k => nav.startsWith(k)) ?? 'en';
+const TR = lang === 'it' ? null : (await import(`./${lang}.js`)).default; // scarica solo il dizionario che serve
 export const missing = new Set(); // chiavi senza traduzione (debug)
 
 export function t(s, ...v) {

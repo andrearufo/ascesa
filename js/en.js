@@ -787,4 +787,5 @@ export default {
   // gerenza
   "Un gioco di": "A game by",
   "Codice sorgente": "Source code",
+  "🌐 Lingua": "🌐 Language",
 };

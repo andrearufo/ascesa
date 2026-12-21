@@ -3,7 +3,7 @@ import { RES, JOBS, BUILDINGS, TECHS, ERAS, GROUPS, DIFFICULTY, ACHIEVEMENTS, VI
 import * as G from './engine.js';
 import { initScene } from './scene.js';
 import { EVENTS, CRISES, ENDINGS, GIFTS, choose, resolveCrisis, claimGift } from './events.js';
-import { t, lang, LANG_KEY } from './i18n.js';
+import { t, lang, LANG_KEY, LANGS } from './i18n.js';
 
 const $ = id => document.getElementById(id);
 const TITLE = t(document.title);
@@ -298,6 +298,12 @@ function checkModals() {
 }
 
 const pick = { trait: null, ch: null }; // scelte fatte nella finestra «Nuova partita»
+let langFrom = ''; // la finestra da cui si è aperta la scelta della lingua, per tornarci
+function langModal() {
+  modal(`<h2>${t('🌐 Lingua')}</h2>
+    <div class="actions langs">${Object.entries(LANGS).map(([k, [flag, name]]) => `<button data-act="lang:${k}" class="${k === lang ? 'on' : ''}" lang="${k}"><span class="flag">${flag}</span>${name}</button>`).join('')}</div>
+    <div class="actions"><button data-act="langback">${t('Annulla')}</button></div>`, 'lang');
+}
 function newGameModal() {
   // tre indoli estratte a sorte: restano le stesse finché non parte una partita
   if (L.offer?.length !== 3 || !L.offer.every(id => TRAITS[id])) { L.offer = Object.keys(TRAITS).sort(() => Math.random() - 0.5).slice(0, 3); G.saveLegacy(L); }
@@ -305,7 +311,7 @@ function newGameModal() {
   const top = $('modal').dataset.k === 'new' ? $('modal-box').scrollTop : 0; // ogni scelta ridisegna la finestra
   const opt = (a, on, o, extra = '') => `<button data-act="${a}" class="${on ? 'on' : ''}">${o.icon} ${o.name}<small>${tFx(o.fx)}${extra}</small></button>`;
   // alla prima partita niente bottega né sfide: arrivano quando c'è un'eredità da spendere
-  modal(`<h2>Ascesa</h2>
+  modal(`<h2>Ascesa <button data-act="langs" class="lang-mini" title="${t('🌐 Lingua')}">${LANGS[lang][0]}</button></h2>
     ${L.runs ? `<h3>${t("🏺 Bottega dell'eredità")}</h3>
     <p class="d">${t`Hai <b>${L.points}</b> punti eredità. Ogni punto non speso dà +3% a tutta la produzione (ora <b>+${L.points * 3}%</b>); quelli spesi qui valgono per tutte le partite future.`}</p>
     <div class="actions">${Object.entries(PERKS).map(([k, p]) => { const n = L.perks[k] || 0; return `<button data-act="perk:${k}" ${n >= p.max || L.points < G.perkCost(L, k) ? 'disabled' : ''}>${p.icon} ${p.name} ${n}/${p.max}<small>${tFx(p.fx)} · ${n >= p.max ? t('al massimo') : t`costa ${G.perkCost(L, k)} punti`}</small></button>`; }).join('')}</div>`
@@ -345,7 +351,9 @@ function act(a, ev) {
   if (k === 'choose') { choose(S, +x, G.calc(S)); closeModal(); }
   if (k === 'crisis') resolveCrisis(S, x, G.calc(S));
   if (k === 'save') { G.save(S); G.log(S, t('💾 Partita salvata.')); }
-  if (k === 'lang') { G.save(S); localStorage.setItem(LANG_KEY, x); location.reload(); }
+  if (k === 'langs') { langFrom = $('modal').dataset.k; langModal(); }
+  if (k === 'langback') langFrom === 'new' || !S ? newGameModal() : closeModal();
+  if (k === 'lang') { if (x === lang) return act('langback'); if (S) G.save(S); localStorage.setItem(LANG_KEY, x); location.reload(); }
   if (k === 'newgame') { if (S?.over || S?.won) { G.endRun(S, L); G.saveLegacy(L); G.save(S); } newGameModal(); }
   if (k === 'rewind') { const c = G.rewind(S); if (c) { S = c; G.save(S); closeModal(); } }
   if (k === 'gift') claimGift(S, G.calc(S));
@@ -384,9 +392,8 @@ document.addEventListener('keyup', () => $('clicker').classList.remove('pressed'
 document.documentElement.lang = lang;
 document.title = TITLE;
 for (const el of document.querySelectorAll('[data-t]')) el.innerHTML = t(el.innerHTML.trim());
-const NEXT = { it: 'en', en: 'ko' }[lang] || 'it'; // 🌐 gira it → en → ko → it
-$('lang').textContent = '🌐 ' + { it: 'Italiano', en: 'English', ko: '한국어' }[NEXT];
-$('lang').dataset.act = 'lang:' + NEXT;
+$('lang').textContent = LANGS[lang].join(' ');
+$('lang').dataset.act = 'langs';
 function welcome(off) {
   if (!off || !$('modal').hidden) return;
   modal(`<h2>${t('🌙 Bentornato')}</h2><p>${t`Sei stato via ${time(off.sec)}. Nel frattempo la tua civiltà ha prodotto:`}</p>

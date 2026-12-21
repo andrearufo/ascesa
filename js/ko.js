@@ -769,4 +769,5 @@ export default {
   // 크레딧
   "Un gioco di": "제작:",
   "Codice sorgente": "소스 코드",
+  "🌐 Lingua": "🌐 언어",
 };
