@@ -7,11 +7,11 @@ A free civilization clicker/idle game that runs in your browser, on desktop and 
 
 ### [▶ Play now](https://andrearufo.github.io/ascesa/)
 
-In English, Italian and Korean (한국어로도 플레이할 수 있습니다): it follows your browser's language, switch with 🌐.
+In English, Italian, Korean, Spanish, Portuguese and Japanese (한국어 · Español · Português · 日本語): it follows your browser's language, switch with 🌐.
 
 ![Ascesa: a prehistoric camp and a hyper-tech city](assets/og.png)
 
-![Vanilla JS](https://img.shields.io/badge/vanilla-JS-f7df1e) ![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen) ![No build step](https://img.shields.io/badge/build-none-blue) ![English · Italiano · 한국어](https://img.shields.io/badge/lang-EN%20%C2%B7%20IT%20%C2%B7%20KO-orange) [![MIT License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
+![Vanilla JS](https://img.shields.io/badge/vanilla-JS-f7df1e) ![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen) ![No build step](https://img.shields.io/badge/build-none-blue) ![English · Italiano · 한국어 · Español · Português · 日本語](https://img.shields.io/badge/lang-EN%20%C2%B7%20IT%20%C2%B7%20KO%20%C2%B7%20ES%20%C2%B7%20PT%20%C2%B7%20JA-orange) [![MIT License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
 </div>
 
@@ -53,7 +53,7 @@ js/scene.js    animated canvas scene
 js/ui.js       interface
 js/i18n.js     t`text` translates the Italian source text through js/en.js or js/ko.js
 test/sim.js    data checks + a greedy bot that plays whole games to test the balance
-test/i18n.js   makes sure every text has an English translation (node test/i18n.js ko: Korean)
+test/i18n.js   makes sure every text has an English translation (node test/i18n.js ko|es|pt|ja for the others)
 ```
 
 The engine never touches the DOM, so a bot can play thousands of simulated hours in node to check the balance:

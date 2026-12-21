@@ -16,7 +16,7 @@ export function fmt(n) {
   const a = Math.abs(n);
   if (a < 1000) return a < 10 ? (Math.round(n * 10) / 10).toLocaleString(lang) : Math.round(n).toLocaleString(lang);
   const e = Math.min(U.length - 1, Math.floor(Math.log10(a) / 3));
-  return (n / 10 ** (3 * e)).toFixed(2).replace('.', lang === 'it' ? ',' : '.') + U[e];
+  return (n / 10 ** (3 * e)).toFixed(2).replace('.', (1.5).toLocaleString(lang)[1]) + U[e];
 }
 const sign = n => (n > 0 ? '+' : '') + fmt(n);
 const mul = v => '×' + (Math.round(v * 100) / 100).toLocaleString(lang);

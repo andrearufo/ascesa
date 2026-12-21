@@ -3,7 +3,7 @@
 const ls = (() => { try { return globalThis.localStorage; } catch { return null; } })();
 export const LANG_KEY = 'ascesa-lang';
 // lingue disponibili: per aggiungerne una basta un dizionario js/<codice>.js e una riga qui (più la voce nell'importmap)
-export const LANGS = { it: ['🇮🇹', 'Italiano'], en: ['🇬🇧', 'English'], ko: ['🇰🇷', '한국어'] };
+export const LANGS = { it: ['🇮🇹', 'Italiano'], en: ['🇬🇧', 'English'], ko: ['🇰🇷', '한국어'], es: ['🇪🇸', 'Español'], pt: ['🇧🇷', 'Português'], ja: ['🇯🇵', '日本語'] };
 const saved = ls?.getItem(LANG_KEY), nav = globalThis.navigator?.language ?? '';
 export const lang = LANGS[saved] ? saved : Object.keys(LANGS).find(k => nav.startsWith(k)) ?? 'en';
 const TR = lang === 'it' ? null : (await import(`./${lang}.js`)).default; // scarica solo il dizionario che serve
